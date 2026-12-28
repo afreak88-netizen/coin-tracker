@@ -1,59 +1,148 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="sage">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>아데나 실시간 원화 환산 & 패턴 분석기</title>
+  <title>아데나 실시간 환산 & 패턴 분석기</title>
+  <!-- 귀여운 둥근 한글 웹폰트 (주아체 + 고운돋움) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
   <!-- 브라우저 내 무료 로컬 OCR 엔진 (Tesseract.js v5) -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
-    :root {
-      --bg-grad: linear-gradient(135deg, #fff5f8 0%, #f5f3ff 48%, #eefbf6 100%);
-      --card: rgba(255, 255, 255, 0.92);
-      --card-sub: #faf8ff;
-      --border: #ede6f7;
-      --border-strong: #dfd4f2;
-      --text: #3b3650;
-      --muted: #847d9e;
+    /* === 기본 테마: 🌿 소프트 세이지 그린 (눈부심 없는 귀여운 크림·세이지 톤) === */
+    :root,
+    :root[data-theme="sage"] {
+      --bg-grad: linear-gradient(145deg, #d7e4d6 0%, #e1ece0 48%, #e9efe1 100%);
+      --card: rgba(246, 250, 243, 0.94);
+      --card-sub: #ebf2e7;
+      --input-bg: #f3f7ef;
+      --border: #cbdcc9;
+      --border-strong: #b4cbb2;
+      --text: #344438;
+      --muted: #6c8070;
 
-      --mint-bg: #e7f9f1;
-      --mint-text: #0d9468;
-      --mint-btn: #7ee3be;
-      --mint-btn-hover: #63d9ae;
+      --sage-bg: #e1efe2;
+      --sage-border: #bfd9c2;
+      --sage-text: #2f6e49;
+      --sage-btn: #88c29a;
+      --sage-btn-hover: #72b387;
+      --sage-btn-text: #163622;
 
-      --lav-bg: #f3eeff;
-      --lav-text: #6d4cd9;
-      --lav-btn: #c4b5fd;
-      --lav-btn-hover: #a78bfa;
+      --butter-bg: #f5efd6;
+      --butter-border: #e4d9ae;
+      --butter-text: #8c6a1f;
 
-      --sky-bg: #eaf6ff;
-      --sky-text: #0284c7;
+      --peach-bg: #f5e6dc;
+      --peach-border: #e6cbb9;
+      --peach-text: #b85d38;
 
-      --peach-bg: #fff3eb;
-      --peach-text: #e06d38;
+      --sky-bg: #dfeef0;
+      --sky-border: #bedadd;
+      --sky-text: #2a6f7d;
 
-      --rose-bg: #ffeef2;
-      --rose-text: #e14b70;
-      --rose-btn: #fda4af;
-      --rose-btn-hover: #fb7185;
+      --rose-bg: #f4e2e4;
+      --rose-border: #e3c2c6;
+      --rose-text: #b84a5b;
+      --rose-btn: #e6a3ad;
+      --rose-btn-hover: #db8c98;
+      --rose-btn-text: #521b24;
 
-      --shadow: 0 10px 28px rgba(139, 121, 180, 0.10);
+      --ai-btn: #a6d0a8;
+      --ai-btn-hover: #8fc292;
+      --ai-btn-text: #1c3d21;
+
+      --warn-btn: #edd095;
+      --warn-btn-hover: #e3be76;
+      --warn-btn-text: #4d360d;
+
+      --sec-btn-bg: #eef4ea;
+      --sec-btn-hover: #e1ece0;
+      --bar-empty: #d6e4d5;
+      --bar-fill-top: #9bd4aa;
+      --bar-fill-btm: #6ab581;
+      --bar-cur-top: #96d1d9;
+      --bar-cur-btm: #5da9b5;
+      --table-bg: #f2f6ee;
+      --table-head: #e2eee1;
+      --stage-bg: #e3ece1;
+      --shadow: 0 10px 26px rgba(66, 97, 73, 0.11);
+    }
+
+    /* === 선택 테마: 🌲 밤 숲 세이지 (밤에 눈이 아주 편안한 어두운 세이지그린) === */
+    :root[data-theme="forest"] {
+      --bg-grad: linear-gradient(145deg, #1b241f 0%, #222d26 52%, #1d2824 100%);
+      --card: rgba(38, 50, 43, 0.94);
+      --card-sub: #222e27;
+      --input-bg: #1d2721;
+      --border: #3a4f42;
+      --border-strong: #4d6757;
+      --text: #e6f0e8;
+      --muted: #9eb5a4;
+
+      --sage-bg: rgba(145, 207, 162, 0.14);
+      --sage-border: rgba(145, 207, 162, 0.30);
+      --sage-text: #a1dfb1;
+      --sage-btn: #88c99a;
+      --sage-btn-hover: #71bb86;
+      --sage-btn-text: #14301d;
+
+      --butter-bg: rgba(242, 221, 152, 0.13);
+      --butter-border: rgba(242, 221, 152, 0.28);
+      --butter-text: #f0db95;
+
+      --peach-bg: rgba(244, 189, 158, 0.13);
+      --peach-border: rgba(244, 189, 158, 0.28);
+      --peach-text: #f4be9f;
+
+      --sky-bg: rgba(148, 212, 219, 0.13);
+      --sky-border: rgba(148, 212, 219, 0.28);
+      --sky-text: #9ad8df;
+
+      --rose-bg: rgba(237, 162, 174, 0.14);
+      --rose-border: rgba(237, 162, 174, 0.30);
+      --rose-text: #efa5b1;
+      --rose-btn: #e59aa7;
+      --rose-btn-hover: #db8291;
+      --rose-btn-text: #451820;
+
+      --ai-btn: #a3d4ab;
+      --ai-btn-hover: #8ac794;
+      --ai-btn-text: #16331c;
+
+      --warn-btn: #e8c98a;
+      --warn-btn-hover: #deb86c;
+      --warn-btn-text: #3f2b09;
+
+      --sec-btn-bg: #2e3e34;
+      --sec-btn-hover: #3a4e42;
+      --bar-empty: #314237;
+      --bar-fill-top: #a1dfb1;
+      --bar-fill-btm: #6eb582;
+      --bar-cur-top: #9ad8df;
+      --bar-cur-btm: #62b1bd;
+      --table-bg: #222e27;
+      --table-head: #2c3b32;
+      --stage-bg: #1a241e;
+      --shadow: 0 12px 30px rgba(8, 15, 11, 0.35);
     }
 
     * {
       box-sizing: border-box;
-      font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Gowun Dodum', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 22px 18px 40px;
+      padding: 22px 18px 42px;
       background: var(--bg-grad);
       background-attachment: fixed;
       color: var(--text);
       display: flex;
       justify-content: center;
       min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
     }
 
     .app {
@@ -66,11 +155,12 @@
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(10px);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 20px 24px;
       box-shadow: var(--shadow);
+      transition: background 0.25s, border-color 0.25s;
     }
 
     .card-header {
@@ -82,24 +172,34 @@
       margin-bottom: 14px;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    h1, h2, .stat-value, button, .badge {
+      font-family: 'Jua', 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+    }
+
     h1 {
       margin: 0;
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 24px;
       color: var(--text);
-      letter-spacing: -0.02em;
+      letter-spacing: 0.01em;
     }
 
     h2 {
       margin: 0;
-      font-size: 16.5px;
-      font-weight: 800;
+      font-size: 19px;
       color: var(--text);
-      letter-spacing: -0.01em;
+      letter-spacing: 0.01em;
     }
 
     .sub-text {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
       margin-top: 3px;
     }
@@ -108,26 +208,25 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 13px;
+      font-size: 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: var(--lav-bg);
-      color: var(--lav-text);
-      border: 1px solid var(--border-strong);
+      background: var(--sage-bg);
+      color: var(--sage-text);
+      border: 1.5px solid var(--sage-border);
     }
     .badge .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #b7aed4;
+      background: var(--muted);
     }
-    .badge.active { background: var(--mint-bg); color: var(--mint-text); border-color: #bcebd7; }
-    .badge.active .dot { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.55); }
-    .badge.busy { background: var(--peach-bg); color: var(--peach-text); border-color: #fbd7c0; }
-    .badge.busy .dot { background: #f59e0b; }
-    .badge.error { background: var(--rose-bg); color: var(--rose-text); border-color: #fbc7d4; }
-    .badge.error .dot { background: #ef4444; }
+    .badge.active { background: var(--sage-bg); color: var(--sage-text); border-color: var(--sage-border); }
+    .badge.active .dot { background: #3ea86b; box-shadow: 0 0 8px rgba(62, 168, 107, 0.55); }
+    .badge.busy { background: var(--butter-bg); color: var(--butter-text); border-color: var(--butter-border); }
+    .badge.busy .dot { background: #d49b2a; }
+    .badge.error { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-border); }
+    .badge.error .dot { background: #d95d70; }
 
     /* 핵심 대시보드 스탯 카드 */
     .stats {
@@ -136,37 +235,36 @@
       gap: 12px;
     }
     .stat-box {
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 16px 18px;
-      border: 1.5px solid transparent;
-      transition: transform 0.15s;
+      border: 2px solid transparent;
+      transition: transform 0.16s;
     }
     .stat-box:hover { transform: translateY(-2px); }
-    .stat-box.lav { background: var(--lav-bg); border-color: #e4d9ff; }
-    .stat-box.mint { background: var(--mint-bg); border-color: #c5f0dc; }
-    .stat-box.peach { background: var(--peach-bg); border-color: #ffe0cc; }
-    .stat-box.sky { background: var(--sky-bg); border-color: #cce9ff; }
+    .stat-box.butter { background: var(--butter-bg); border-color: var(--butter-border); }
+    .stat-box.sage { background: var(--sage-bg); border-color: var(--sage-border); }
+    .stat-box.peach { background: var(--peach-bg); border-color: var(--peach-border); }
+    .stat-box.sky { background: var(--sky-bg); border-color: var(--sky-border); }
 
     .stat-label {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
       color: var(--muted);
       margin-bottom: 6px;
     }
     .stat-value {
-      font-size: 23px;
-      font-weight: 900;
+      font-size: 26px;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.01em;
       color: var(--text);
+      line-height: 1.2;
     }
     .stat-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 5px;
+      margin-top: 6px;
       font-variant-numeric: tabular-nums;
     }
-    .c-mint { color: var(--mint-text); }
+    .c-sage { color: var(--sage-text); }
     .c-sky { color: var(--sky-text); }
     .c-peach { color: var(--peach-text); }
     .c-rose { color: var(--rose-text); }
@@ -176,51 +274,60 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 15px;
       align-items: center;
     }
     button {
-      background: var(--mint-btn);
-      color: #134e3a;
-      font-weight: 800;
+      background: var(--sage-btn);
+      color: var(--sage-btn-text);
       border: none;
-      border-radius: 14px;
-      padding: 10px 16px;
-      font-size: 13px;
+      border-radius: 18px;
+      padding: 10px 17px;
+      font-size: 14.5px;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(100, 180, 150, 0.16);
+      box-shadow: 0 3px 0 rgba(52, 84, 60, 0.14);
       transition: transform 0.1s, background 0.15s, opacity 0.15s;
     }
-    button:hover:not(:disabled) { background: var(--mint-btn-hover); transform: translateY(-1px); }
-    button:active:not(:disabled) { transform: scale(0.98); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    button:hover:not(:disabled) { background: var(--sage-btn-hover); transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
 
     button.secondary {
-      background: #ffffff;
+      background: var(--sec-btn-bg);
       color: var(--text);
       border: 1.5px solid var(--border-strong);
-      box-shadow: 0 2px 6px rgba(139, 121, 180, 0.07);
+      box-shadow: 0 2px 0 rgba(52, 84, 60, 0.08);
     }
-    button.secondary:hover:not(:disabled) { background: var(--lav-bg); }
+    button.secondary:hover:not(:disabled) { background: var(--sec-btn-hover); }
+
+    button.theme-btn {
+      padding: 7px 13px;
+      font-size: 13px;
+      border-radius: 999px;
+      background: var(--sec-btn-bg);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: none;
+    }
+    button.theme-btn:hover { background: var(--sec-btn-hover); }
 
     button.ai-btn {
-      background: var(--lav-btn);
-      color: #2e1065;
-      box-shadow: 0 3px 10px rgba(167, 139, 250, 0.25);
+      background: var(--ai-btn);
+      color: var(--ai-btn-text);
     }
-    button.ai-btn:hover:not(:disabled) { background: var(--lav-btn-hover); color: #fff; }
+    button.ai-btn:hover:not(:disabled) { background: var(--ai-btn-hover); }
 
     button.warn {
-      background: #fed7aa;
-      color: #7c2d12;
+      background: var(--warn-btn);
+      color: var(--warn-btn-text);
     }
-    button.warn:hover:not(:disabled) { background: #fdba74; }
+    button.warn:hover:not(:disabled) { background: var(--warn-btn-hover); }
 
     button.danger {
       background: var(--rose-btn);
-      color: #7f1d32;
+      color: var(--rose-btn-text);
     }
-    button.danger:hover:not(:disabled) { background: var(--rose-btn-hover); color: #fff; }
+    button.danger:hover:not(:disabled) { background: var(--rose-btn-hover); }
 
     /* 폼 입력 */
     .grid-form {
@@ -233,8 +340,7 @@
     @media (max-width: 640px) { .field.span-2 { grid-column: span 1; } }
 
     label {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12.5px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -242,33 +348,29 @@
       gap: 6px;
     }
     input[type="text"], input[type="password"], input[type="number"], select {
-      background: #ffffff;
+      background: var(--input-bg);
       border: 1.5px solid var(--border-strong);
       color: var(--text);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 9px 12px;
-      font-size: 13.5px;
+      font-size: 14px;
       outline: none;
       width: 100%;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s;
     }
-    input:focus, select:focus {
-      border-color: #a78bfa;
-      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.18);
-    }
-    input[type="range"] { padding: 0; accent-color: #8b5cf6; cursor: pointer; width: 100%; }
+    input:focus, select:focus { border-color: var(--sage-text); }
+    input[type="range"] { padding: 0; accent-color: var(--sage-btn); cursor: pointer; width: 100%; }
 
     .check-inline {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
       color: var(--text);
       cursor: pointer;
       user-select: none;
     }
-    .check-inline input { width: auto; accent-color: #8b5cf6; cursor: pointer; }
+    .check-inline input { width: auto; accent-color: var(--sage-text); cursor: pointer; }
 
     /* 시간대별 막대 그래프 */
     .chart-wrap {
@@ -279,7 +381,7 @@
       align-items: end;
       background: var(--card-sub);
       border: 1.5px solid var(--border);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 18px 12px 10px;
       margin-top: 10px;
     }
@@ -293,32 +395,31 @@
     }
     .bar-fill {
       width: 100%;
-      min-height: 4px;
-      background: #ebe4f6;
-      border-radius: 6px 6px 2px 2px;
+      min-height: 5px;
+      background: var(--bar-empty);
+      border-radius: 8px 8px 4px 4px;
       transition: height 0.25s, background 0.2s;
     }
-    .bar-fill.has-data { background: linear-gradient(180deg, #6ee7b7, #34d399); }
-    .bar-fill.current-hour { background: linear-gradient(180deg, #93c5fd, #38bdf8); box-shadow: 0 0 8px rgba(56, 189, 248, 0.35); }
+    .bar-fill.has-data { background: linear-gradient(180deg, var(--bar-fill-top), var(--bar-fill-btm)); }
+    .bar-fill.current-hour { background: linear-gradient(180deg, var(--bar-cur-top), var(--bar-cur-btm)); box-shadow: 0 0 8px rgba(93, 169, 181, 0.35); }
     .bar-label {
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 10.5px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
     .table-wrap {
       margin-top: 12px;
-      max-height: 200px;
+      max-height: 205px;
       overflow-y: auto;
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      background: #ffffff;
+      border-radius: 18px;
+      background: var(--table-bg);
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 13px;
       font-variant-numeric: tabular-nums;
     }
     th, td {
@@ -327,11 +428,13 @@
       border-bottom: 1px solid var(--border);
     }
     th {
-      background: var(--lav-bg);
-      color: var(--lav-text);
+      background: var(--table-head);
+      color: var(--sage-text);
       position: sticky;
       top: 0;
-      font-weight: 700;
+      font-family: 'Jua', 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: 13.5px;
     }
     th:first-child, td:first-child { text-align: left; }
 
@@ -342,16 +445,16 @@
       align-items: center;
       gap: 14px;
       margin-top: 12px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       background: var(--card-sub);
       border: 1.5px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
     }
     #cropCanvas {
-      border: 2px solid #a78bfa;
-      border-radius: 10px;
-      background: #ffffff;
-      max-height: 54px;
+      border: 2px solid var(--sage-border);
+      border-radius: 12px;
+      background: #edf2ea;
+      max-height: 52px;
       max-width: 260px;
     }
     .ocr-controls {
@@ -369,10 +472,10 @@
     }
 
     .stage-container {
-      background: #f7f4fc;
+      background: var(--stage-bg);
       border: 2px dashed var(--border-strong);
-      border-radius: 18px;
-      min-height: 200px;
+      border-radius: 22px;
+      min-height: 195px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -381,10 +484,10 @@
     }
     .stage-placeholder {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 13.5px;
       text-align: center;
       padding: 36px 20px;
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .video-stage {
       position: relative;
@@ -396,13 +499,13 @@
     #video { width: 100%; height: auto; display: block; }
     #selectCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
 
-    /* 미리보기 숨김 시에도 비디오 프레임 디코딩이 멈추지 않도록 초소형 투명 유지 */
+    /* 미리보기 숨김 시에도 비디오 프레임 디코딩 유지 */
     .stage-container.preview-hidden {
       min-height: auto;
       padding: 16px 20px;
       border-style: solid;
-      background: var(--mint-bg);
-      border-color: #bcebd7;
+      background: var(--sage-bg);
+      border-color: var(--sage-border);
     }
     .video-stage.keep-alive-hidden {
       position: fixed;
@@ -415,9 +518,8 @@
       z-index: -1;
     }
     .hidden-notice {
-      font-size: 13px;
-      color: var(--mint-text);
-      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--sage-text);
       text-align: center;
     }
 
@@ -428,9 +530,9 @@
       overflow-y: auto;
       background: var(--card-sub);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 12px;
-      font-size: 12px;
+      border-radius: 16px;
+      padding: 8px 13px;
+      font-size: 12.5px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
       display: flex;
@@ -441,19 +543,25 @@
 
     .ai-result {
       margin-top: 14px;
-      background: #fdfcff;
-      border: 1.5px solid #dfd4f2;
-      border-radius: 16px;
+      background: var(--card-sub);
+      border: 1.5px solid var(--sage-border);
+      border-radius: 20px;
       padding: 16px 18px;
-      font-size: 13.5px;
-      line-height: 1.7;
+      font-size: 14px;
+      line-height: 1.75;
       color: var(--text);
     }
-    .ai-result h3 { margin: 12px 0 6px; font-size: 14.5px; color: var(--lav-text); }
+    .ai-result h3 {
+      margin: 12px 0 6px;
+      font-family: 'Jua', 'Gowun Dodum', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      color: var(--sage-text);
+    }
     .ai-result h3:first-child { margin-top: 0; }
     .ai-result ul { margin: 6px 0; padding-left: 18px; }
     .ai-result li { margin-bottom: 4px; }
-    .ai-result strong { color: #1e1b4b; }
+    .ai-result strong { color: var(--sage-text); }
 
     .hidden { display: none !important; }
   </style>
@@ -465,24 +573,27 @@
     <div class="card">
       <div class="card-header">
         <div>
-          <h1>아데나 실시간 환산기</h1>
-          <div class="sub-text">시작 버튼을 누른 시점의 보유 아데나를 기준으로 순수익과 시급을 계산합니다.</div>
+          <h1>🌿 아데나 실시간 환산기</h1>
+          <div class="sub-text">시작 버튼을 누른 시점의 보유 아데나를 기준으로 순수익과 시급을 계산해요.</div>
         </div>
-        <div id="statusBadge" class="badge">
-          <span class="dot"></span>
-          <span id="statusText">대기 중</span>
+        <div class="header-right">
+          <button id="themeBtn" class="theme-btn" title="눈이 편안한 세이지 테마 전환">🌲 밤 숲 세이지</button>
+          <div id="statusBadge" class="badge">
+            <span class="dot"></span>
+            <span id="statusText">대기 중</span>
+          </div>
         </div>
       </div>
 
       <div class="stats">
-        <div class="stat-box lav">
+        <div class="stat-box butter">
           <div class="stat-label">현재 보유 아데나</div>
           <div id="adenaVal" class="stat-value">-</div>
           <div id="grossVal" class="stat-sub">수수료 전: -</div>
         </div>
-        <div class="stat-box mint">
+        <div class="stat-box sage">
           <div class="stat-label">실수령 예상액 (수수료 제외)</div>
-          <div id="netVal" class="stat-value c-mint">-</div>
+          <div id="netVal" class="stat-value c-sage">-</div>
           <div id="unitInfo" class="stat-sub">10,000,000 아데나 = 실수령 29,400원</div>
         </div>
         <div class="stat-box peach">
@@ -507,7 +618,7 @@
       </div>
 
       <div id="logList" class="log-list">
-        <div class="log-item"><span>준비 완료. [1. 게임 창 선택] 후 아래 미리보기에서 아데나 숫자를 드래그하세요.</span></div>
+        <div class="log-item"><span>준비 완료! 노란 테두리가 거슬린다면 [전체 화면] 탭으로 공유해 보세요.</span></div>
       </div>
     </div>
 
@@ -515,11 +626,11 @@
     <div class="card">
       <div class="card-header">
         <div>
-          <h2>시간대별 수익 기록 (00시 ~ 23시)</h2>
-          <div class="sub-text">실시간 감지가 켜져 있는 동안 시간대별 획득 아데나·실수령액·측정 시간이 브라우저에 자동 저장됩니다.</div>
+          <h2>🌱 시간대별 수익 기록 (00시 ~ 23시)</h2>
+          <div class="sub-text">실시간 감지가 켜져 있는 동안 시간대별 획득 아데나·실수령액·측정 시간이 브라우저에 자동 저장돼요.</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <select id="dateFilter" style="width:auto; min-width:150px;"></select>
+          <select id="dateFilter" style="width:auto; min-width:155px;"></select>
           <button id="exportCsvBtn" class="secondary">CSV 내보내기</button>
           <button id="clearHistoryBtn" class="danger">기록 삭제</button>
         </div>
@@ -540,7 +651,7 @@
             </tr>
           </thead>
           <tbody id="hourlyTableBody">
-            <tr><td colspan="6" style="text-align:center; color:var(--muted);">아직 기록된 시간대 데이터가 없습니다.</td></tr>
+            <tr><td colspan="6" style="text-align:center; color:var(--muted);">아직 기록된 시간대 데이터가 없어요.</td></tr>
           </tbody>
         </table>
       </div>
@@ -550,19 +661,19 @@
     <div class="card">
       <div class="card-header">
         <div>
-          <h2>아데나 인식 영역 설정</h2>
-          <div class="sub-text">아데나 숫자 부분만 드래그해 지정한 뒤, [미리보기 숨기기]를 누르면 화면을 가려도 감지가 계속 유지됩니다.</div>
+          <h2>🔍 아데나 인식 영역 설정</h2>
+          <div class="sub-text">아데나 숫자 부분만 드래그해 지정한 뒤, [미리보기 숨기기]를 누르면 화면을 가려도 감지가 계속 유지돼요.</div>
         </div>
         <button id="togglePreviewBtn" class="secondary" disabled>미리보기 숨기기</button>
       </div>
 
       <div id="stageContainer" class="stage-container">
         <div id="stagePlaceholder" class="stage-placeholder">
-          상단의 <strong>[1. 게임 창 선택]</strong> 버튼을 눌러 게임 창을 공유하면 여기에 화면이 표시됩니다.<br />
-          아데나 숫자 영역만 마우스로 드래그해 지정해 주세요.
+          상단의 <strong>[1. 게임 창 선택]</strong> 버튼을 눌러 화면을 공유하면 여기에 표시돼요.<br />
+          게임 창 노란 테두리가 거슬린다면 팝업에서 <strong>[전체 화면]</strong> 탭을 선택해 공유해 주세요.
         </div>
         <div id="hiddenNotice" class="hidden-notice hidden">
-          미리보기 화면을 숨긴 상태로 백그라운드에서 아데나를 감지하고 있습니다. (영역을 다시 잡으려면 위 버튼을 눌러주세요)
+          🌿 미리보기 화면을 숨긴 상태로 백그라운드에서 아데나를 감지하고 있어요. (영역을 다시 잡으려면 위 버튼을 눌러주세요)
         </div>
         <div id="videoStage" class="video-stage">
           <video id="video" autoplay playsinline muted></video>
@@ -573,7 +684,7 @@
       <!-- 로컬 OCR 전처리 튜닝 패널 -->
       <div class="ocr-panel">
         <div style="display:flex; flex-direction:column; gap:5px;">
-          <span class="sub-text" style="margin:0;">OCR 입력 화면 (흰 배경 + 검은 숫자 권장)</span>
+          <span class="sub-text" style="margin:0;">OCR 입력 화면 (밝은 바탕 + 검은 숫자 권장)</span>
           <canvas id="cropCanvas" width="200" height="44"></canvas>
         </div>
 
@@ -601,7 +712,7 @@
     <!-- 4. 환산 단가 및 감지 주기 설정 -->
     <div class="card">
       <div class="card-header" style="margin-bottom:10px;">
-        <h2>환산 단가 & 감지 주기 설정</h2>
+        <h2>⚙️ 환산 단가 & 감지 주기 설정</h2>
       </div>
       <div class="grid-form">
         <div class="field">
@@ -627,8 +738,8 @@
     <div class="card">
       <div class="card-header">
         <div>
-          <h2>AI 수익 패턴 분석 (Gemini API · 원할 때만 호출)</h2>
-          <div class="sub-text">저장된 시간대별 아데나 기록만 요약해 버튼을 눌렀을 때 딱 1회 Gemini에게 보내 분석받습니다.</div>
+          <h2>✨ AI 수익 패턴 분석 (Gemini API · 원할 때만 호출)</h2>
+          <div class="sub-text">저장된 시간대별 아데나 기록만 요약해 버튼을 눌렀을 때 딱 1회 Gemini에게 보내 분석받아요.</div>
         </div>
         <span id="aiCallBadge" class="badge">AI 분석 호출: 0회</span>
       </div>
@@ -637,11 +748,11 @@
         <div class="field span-2">
           <label for="apiKey">
             Gemini API Key
-            <span class="check-inline" style="font-size:11.5px;">
+            <span class="check-inline" style="font-size:12px;">
               <input id="rememberKey" type="checkbox" /> 이 브라우저에 키 기억하기
             </span>
           </label>
-          <input id="apiKey" type="password" placeholder="AIza... (분석할 때만 입력해도 됩니다)" autocomplete="off" />
+          <input id="apiKey" type="password" placeholder="AIza... (분석할 때만 입력해도 돼요)" autocomplete="off" />
         </div>
         <div class="field">
           <label for="modelSelect">Gemini 모델</label>
@@ -674,13 +785,14 @@
 
   <!-- 숨김 캔버스 (전처리 중간단계 & 비디오 PIP 폴백용) -->
   <canvas id="rawCropCanvas" style="display:none;"></canvas>
-  <canvas id="pipCanvas" width="340" height="150" style="display:none;"></canvas>
+  <canvas id="pipCanvas" width="340" height="155" style="display:none;"></canvas>
   <video id="pipVideo" autoplay playsinline muted style="display:none;"></video>
 
   <script>
     const $ = (id) => document.getElementById(id);
 
     const els = {
+      themeBtn: $('themeBtn'),
       adenaUnit: $('adenaUnit'),
       krwUnit: $('krwUnit'),
       feeRate: $('feeRate'),
@@ -748,10 +860,11 @@
     const cCtx = els.cropCanvas.getContext('2d', { willReadFrequently: true });
     const pCtx = els.pipCanvas.getContext('2d');
 
-    const CFG_KEY = 'adena_tracker_pastel_cfg';
-    const DATA_KEY = 'adena_tracker_pastel_records';
+    const CFG_KEY = 'adena_tracker_sage_cfg';
+    const DATA_KEY = 'adena_tracker_pastel_records'; // 기존 시간대 기록 유지
 
     const state = {
+      theme: 'sage', // 'sage' (소프트 세이지 그린) | 'forest' (밤 숲 세이지)
       stream: null,
       worker: null,
       workerLoading: false,
@@ -767,7 +880,6 @@
       lastConfirmedImage: null,
       pendingAdena: null,
 
-      // 아데나 & 세션 기준점 (시작 버튼 클릭 시점 기준)
       adena: null,
       initialAdena: null,
       sessionEarnedAdena: 0,
@@ -778,6 +890,77 @@
       aiCalls: 0,
       pipWindow: null,
     };
+
+    // === 테마 적용 ===
+    function applyTheme(themeName) {
+      state.theme = themeName === 'forest' ? 'forest' : 'sage';
+      document.documentElement.dataset.theme = state.theme;
+      els.themeBtn.textContent = state.theme === 'sage' ? '🌲 밤 숲 세이지' : '🌿 소프트 세이지';
+      if (state.pipWindow && !state.pipWindow.closed) {
+        applyPipTheme(state.pipWindow);
+      }
+      renderSessionStats();
+    }
+
+    function getPipThemeColors() {
+      if (state.theme === 'forest') {
+        return {
+          bgCss: 'linear-gradient(145deg, #1d2722, #25332b, #202d28)',
+          bgHex: '#1f2a24',
+          text: '#e6f0e8',
+          muted: '#9eb5a4',
+          sage: '#a1dfb1',
+          peach: '#f4be9f',
+          rose: '#efa5b1',
+          sky: '#9ad8df',
+          btnBg: '#2e3e34',
+          btnBorder: '#4d6757',
+          btnText: '#e6f0e8',
+        };
+      }
+      return {
+        bgCss: 'linear-gradient(145deg, #dfeadd, #e9f2e7, #f1f4e5)',
+        bgHex: '#e6efe4',
+        text: '#344438',
+        muted: '#6c8070',
+        sage: '#2f6e49',
+        peach: '#b85d38',
+        rose: '#b84a5b',
+        sky: '#2a6f7d',
+        btnBg: '#f6faf3',
+        btnBorder: '#b4cbb2',
+        btnText: '#2f6e49',
+      };
+    }
+
+    function applyPipTheme(pipWin) {
+      const c = getPipThemeColors();
+      const styleEl = pipWin.document.getElementById('pipThemeStyle');
+      if (!styleEl) return;
+      styleEl.textContent = `
+        * { box-sizing: border-box; font-family: 'Gowun Dodum', 'Malgun Gothic', sans-serif; margin: 0; padding: 0; }
+        body {
+          background: ${c.bgCss};
+          color: ${c.text}; padding: 15px 18px;
+          display: flex; flex-direction: column; justify-content: space-between;
+          height: 100vh; user-select: none;
+        }
+        .top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: ${c.muted}; }
+        .net { font-family: 'Jua', 'Gowun Dodum', sans-serif; font-size: 31px; color: ${c.sage}; font-variant-numeric: tabular-nums; margin: 2px 0; }
+        .row { display: flex; justify-content: space-between; align-items: center; font-family: 'Jua', 'Gowun Dodum', sans-serif; font-size: 14px; font-variant-numeric: tabular-nums; }
+        .hourly { color: ${c.sky}; }
+        button {
+          font-family: 'Jua', 'Gowun Dodum', sans-serif;
+          background: ${c.btnBg}; color: ${c.btnText}; border: 1.5px solid ${c.btnBorder};
+          border-radius: 12px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+        }
+      `;
+    }
+
+    els.themeBtn.addEventListener('click', () => {
+      applyTheme(state.theme === 'sage' ? 'forest' : 'sage');
+      saveConfig();
+    });
 
     // === 유틸리티 ===
     function getTodayStr() {
@@ -842,6 +1025,7 @@
     function loadAll() {
       try {
         const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+        if (cfg.theme) state.theme = cfg.theme;
         if (cfg.adenaUnit) els.adenaUnit.value = cfg.adenaUnit;
         if (cfg.krwUnit) els.krwUnit.value = cfg.krwUnit;
         if (cfg.feeRate !== undefined) els.feeRate.value = cfg.feeRate;
@@ -864,6 +1048,7 @@
         state.records = {};
       }
 
+      applyTheme(state.theme);
       syncControlsUI();
       refreshDateFilter();
       renderHourlyView();
@@ -871,6 +1056,7 @@
 
     function saveConfig() {
       const cfg = {
+        theme: state.theme,
         adenaUnit: els.adenaUnit.value,
         krwUnit: els.krwUnit.value,
         feeRate: els.feeRate.value,
@@ -936,8 +1122,8 @@
         return state.worker;
       }
       state.workerLoading = true;
-      setStatus('로컬 OCR 엔진 최초 로딩 중...', 'busy');
-      addLog('로컬 OCR 엔진을 준비하고 있습니다 (최초 1회 약 3~5초)...');
+      setStatus('로컬 OCR 엔진 준비 중...', 'busy');
+      addLog('로컬 OCR 엔진을 준비하고 있어요 (최초 1회 약 3~5초)...');
       try {
         const worker = await Tesseract.createWorker('eng');
         await worker.setParameters({
@@ -945,7 +1131,7 @@
           tessedit_pageseg_mode: '7',
         });
         state.worker = worker;
-        addLog('로컬 OCR 준비 완료 (API 호출 없이 브라우저 내에서 인식)');
+        addLog('로컬 OCR 준비 완료! (API 호출 없이 브라우저 내에서 인식)');
         if (!state.isTracking) setStatus('로컬 OCR 준비 완료');
         return worker;
       } catch (err) {
@@ -1000,8 +1186,8 @@
       const ry = state.roi.y * h;
       const rw = state.roi.w * w;
       const rh = state.roi.h * h;
-      sCtx.fillStyle = 'rgba(139, 92, 246, 0.22)';
-      sCtx.strokeStyle = '#7c3aed';
+      sCtx.fillStyle = 'rgba(136, 194, 154, 0.28)';
+      sCtx.strokeStyle = '#3ea86b';
       sCtx.lineWidth = 2;
       sCtx.fillRect(rx, ry, rw, rh);
       sCtx.strokeRect(rx, ry, rw, rh);
@@ -1035,14 +1221,14 @@
     window.addEventListener('mouseup', () => {
       if (!state.dragStart) return;
       state.dragStart = null;
-      if (state.roi && state.roi.w > 0.006 && state.roi.h > 0.006) {
+      if (state.roi && state.roi.w > 0.003 && state.roi.h > 0.003) {
         state.lastConfirmedImage = null;
         state.pendingAdena = null;
         captureAndPreprocess();
         els.toggleBtn.disabled = false;
         els.scanNowBtn.disabled = false;
-        setStatus('영역 지정 완료 - [지금 1회 읽기]로 확인 후 시작하세요');
-        addLog('아데나 감지 영역이 지정되었습니다.');
+        setStatus('영역 지정 완료 - [지금 1회 읽기]로 확인해 보세요');
+        addLog('아데나 감지 영역이 지정되었어요.');
       }
     });
 
@@ -1066,12 +1252,12 @@
           els.resetSessionBtn.disabled = false;
           els.togglePreviewBtn.disabled = false;
           setStatus('아래 미리보기에서 아데나 숫자를 드래그하세요');
-          addLog('게임 창 화면 공유가 연결되었습니다.');
+          addLog('화면 공유가 연결되었어요.');
           ensureOcrWorker();
         };
         stream.getVideoTracks()[0].addEventListener('ended', stopAll);
       } catch {
-        setStatus('화면 공유가 취소되었습니다.');
+        setStatus('화면 공유가 취소되었어요.');
       }
     });
 
@@ -1095,7 +1281,7 @@
       els.pipBtn.disabled = true;
       els.resetSessionBtn.disabled = true;
       setStatus('공유 중지됨');
-      addLog('화면 공유가 중지되었습니다.');
+      addLog('화면 공유가 중지되었어요.');
     }
     els.stopBtn.addEventListener('click', stopAll);
 
@@ -1168,7 +1354,6 @@
     }
 
     function applyConfirmedAdena(adena, isManualScan = false) {
-      // 수동 1회 읽기일 때는 현재 보유 아데나만 갱신하고 시간대/세션 수익에는 반영하지 않음
       if (isManualScan && !state.isTracking) {
         state.adena = adena;
         addLog(`1회 읽기 완료: ${adena.toLocaleString('ko-KR')} 아데나 (${formatKrw(adenaToNet(adena))})`);
@@ -1176,7 +1361,6 @@
         return;
       }
 
-      // 감지를 막 시작한 시점이라면, 이 값을 시작 기준점(0원 출발)으로 고정!
       if (state.needSessionBaseline || state.initialAdena === null) {
         state.adena = adena;
         state.initialAdena = adena;
@@ -1188,7 +1372,6 @@
         return;
       }
 
-      // 기존 값과 변동이 생겼을 때만 시간대별 수익 및 세션 순수익 기록
       if (adena !== state.adena) {
         const delta = adena - state.adena;
         state.adena = adena;
@@ -1231,7 +1414,6 @@
       state.isScanning = true;
       try {
         const { data } = await worker.recognize(els.cropCanvas);
-        // 쉼표(,)와 점(.) 등 숫자 외 문자 제거
         const digits = (data.text || '').replace(/[^0-9]/g, '');
         const parsed = digits ? parseInt(digits, 10) : null;
 
@@ -1240,7 +1422,6 @@
           return;
         }
 
-        // 2회 연속 일치 필터 (오인식 방지)
         if (!force && els.confirmTwice.checked && state.adena !== null && parsed !== state.adena) {
           if (state.pendingAdena === parsed) {
             state.pendingAdena = null;
@@ -1276,7 +1457,6 @@
       state.lastConfirmedImage = null;
       state.pendingAdena = null;
 
-      // 시작을 누른 시점부터 새로 집계하도록 기준점 초기화!
       state.needSessionBaseline = true;
       state.initialAdena = null;
       state.sessionEarnedAdena = 0;
@@ -1338,9 +1518,12 @@
     }
     els.resetSessionBtn.addEventListener('click', resetSession);
 
-    // === 세션 통계 & 시급 계산 (시작 시점 대비 순수익 기준) ===
+    // === 세션 통계 & 시급 계산 ===
     function renderSessionStats() {
-      if (state.adena === null) return;
+      if (state.adena === null) {
+        updatePipUI(0, null, 0);
+        return;
+      }
       const gross = adenaToGross(state.adena);
       const net = adenaToNet(state.adena);
 
@@ -1357,16 +1540,14 @@
         return;
       }
 
-      // 시작 시점 보유액은 제외하고, 오직 시작 이후 늘어난 차액(순수익)만 계산
       const diffAdena = state.adena - state.initialAdena;
       const diffNetKrw = adenaToNet(diffAdena);
       const elapsedMs = Date.now() - state.sessionStartMs;
       const elapsedHours = elapsedMs / 3600000;
-      // 10초 이상 경과 시점부터 시간당 시급 표시 (초반 급격한 튐 방지)
       const hourlyNet = elapsedMs >= 10000 ? (diffNetKrw / elapsedHours) : null;
 
       els.sessionDiffVal.textContent = formatKrw(diffNetKrw, true);
-      els.sessionDiffVal.className = 'stat-value ' + (diffNetKrw > 0 ? 'c-mint' : diffNetKrw < 0 ? 'c-rose' : 'c-peach');
+      els.sessionDiffVal.className = 'stat-value ' + (diffNetKrw > 0 ? 'c-sage' : diffNetKrw < 0 ? 'c-rose' : 'c-peach');
       els.sessionSubVal.textContent = `기준: ${formatKrw(adenaToNet(state.initialAdena))} · 아데나 ${diffAdena >= 0 ? '+' : ''}${diffAdena.toLocaleString('ko-KR')}`;
 
       els.hourlyVal.textContent = hourlyNet !== null ? `${formatKrw(hourlyNet, true)}/h` : '집계 중...';
@@ -1437,7 +1618,7 @@
         const key = String(h).padStart(2, '0');
         const d = hours[key];
         const krw = adenaToNet(d.earnedAdena);
-        const pct = maxEarned > 0 ? Math.max(5, Math.round((d.earnedAdena / maxEarned) * 100)) : 4;
+        const pct = maxEarned > 0 ? Math.max(6, Math.round((d.earnedAdena / maxEarned) * 100)) : 5;
 
         const col = document.createElement('div');
         col.className = 'bar-col';
@@ -1445,7 +1626,7 @@
 
         const fill = document.createElement('div');
         fill.className = 'bar-fill' + (d.earnedAdena > 0 ? ' has-data' : '') + (isTodayView && key === currentHour ? ' current-hour' : '');
-        fill.style.height = d.earnedAdena > 0 ? `${pct}%` : '4px';
+        fill.style.height = d.earnedAdena > 0 ? `${pct}%` : '5px';
 
         const lbl = document.createElement('div');
         lbl.className = 'bar-label';
@@ -1457,7 +1638,7 @@
 
       const activeEntries = Object.entries(hours).filter(([, v]) => v.earnedAdena > 0 || v.spentAdena > 0 || v.activeSec >= 30);
       if (!activeEntries.length) {
-        els.hourlyTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">아직 기록된 시간대 데이터가 없습니다.</td></tr>';
+        els.hourlyTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">아직 기록된 시간대 데이터가 없어요.</td></tr>';
         return;
       }
 
@@ -1471,7 +1652,7 @@
             <td><strong>${hKey}:00 ~ ${hKey}:59</strong></td>
             <td>${v.activeSec < 60 ? `${v.activeSec}초` : `${mins}분`}</td>
             <td>+${v.earnedAdena.toLocaleString('ko-KR')}</td>
-            <td class="c-mint"><strong>${formatKrw(earnedKrw, true)}</strong></td>
+            <td class="c-sage"><strong>${formatKrw(earnedKrw, true)}</strong></td>
             <td class="c-sky">${ratePerHour !== null ? `${formatKrw(ratePerHour)}/h` : '-'}</td>
             <td class="${netKrw < 0 ? 'c-rose' : ''}">${formatKrw(netKrw, true)}</td>
           </tr>
@@ -1521,7 +1702,7 @@
       saveRecords();
       refreshDateFilter();
       renderHourlyView();
-      addLog('선택한 시간대 기록이 삭제되었습니다.');
+      addLog('선택한 시간대 기록이 삭제되었어요.');
     });
 
     // === 원할 때만 실행하는 Gemini AI 패턴 분석 ===
@@ -1593,7 +1774,7 @@
 
       const summary = buildCompactSummaryForAI();
       if (!summary.dailyHourlyLogs.length) {
-        els.aiStatusText.textContent = '분석할 시간대별 기록이 아직 없습니다. 먼저 실시간 감지를 돌려 데이터를 쌓아주세요.';
+        els.aiStatusText.textContent = '분석할 시간대별 기록이 아직 없어요. 먼저 실시간 감지를 돌려 데이터를 쌓아주세요.';
         return;
       }
 
@@ -1651,37 +1832,38 @@
       }
     });
 
-    // === PIP (파스텔톤 Document PIP 우선 + Video PIP 폴백) ===
+    // === PIP (세이지그린 + 귀여운 폰트 Document PIP 우선 + Video PIP 폴백) ===
     function updatePipUI(diffNetKrw, hourlyNet, elapsedMs) {
+      const c = getPipThemeColors();
       if (state.pipWindow && !state.pipWindow.closed) {
         const d = state.pipWindow.document;
         d.getElementById('pAdena').textContent = state.adena !== null ? `${state.adena.toLocaleString('ko-KR')} 아데나` : '측정 대기 중...';
         d.getElementById('pNet').textContent = state.adena !== null ? formatKrw(adenaToNet(state.adena)) : '-';
         const diffEl = d.getElementById('pDiff');
         diffEl.textContent = `순수익: ${formatKrw(diffNetKrw, true)}`;
-        diffEl.style.color = diffNetKrw > 0 ? '#0d9468' : diffNetKrw < 0 ? '#e14b70' : '#847d9e';
+        diffEl.style.color = diffNetKrw > 0 ? c.sage : diffNetKrw < 0 ? c.rose : c.peach;
         d.getElementById('pHourly').textContent =
           hourlyNet !== null ? `시급 ${formatKrw(hourlyNet, true)}/h` : `경과 ${formatElapsed(elapsedMs)}`;
       }
 
-      pCtx.fillStyle = '#faf6ff';
+      pCtx.fillStyle = c.bgHex;
       pCtx.fillRect(0, 0, els.pipCanvas.width, els.pipCanvas.height);
 
-      pCtx.fillStyle = '#847d9e';
-      pCtx.font = 'bold 14px Malgun Gothic';
-      pCtx.fillText(state.adena !== null ? `아데나: ${state.adena.toLocaleString('ko-KR')}` : '측정 대기 중...', 16, 28);
+      pCtx.fillStyle = c.muted;
+      pCtx.font = '15px "Jua", "Malgun Gothic"';
+      pCtx.fillText(state.adena !== null ? `🌿 ${state.adena.toLocaleString('ko-KR')} 아데나` : '🌿 측정 대기 중...', 16, 30);
 
-      pCtx.fillStyle = '#0d9468';
-      pCtx.font = 'bold 30px Malgun Gothic';
-      pCtx.fillText(state.adena !== null ? formatKrw(adenaToNet(state.adena)) : '-', 16, 72);
+      pCtx.fillStyle = c.sage;
+      pCtx.font = '32px "Jua", "Malgun Gothic"';
+      pCtx.fillText(state.adena !== null ? formatKrw(adenaToNet(state.adena)) : '-', 16, 76);
 
-      pCtx.fillStyle = diffNetKrw >= 0 ? '#e06d38' : '#e14b70';
-      pCtx.font = 'bold 14px Malgun Gothic';
-      pCtx.fillText(`순수익: ${formatKrw(diffNetKrw, true)}`, 16, 106);
+      pCtx.fillStyle = diffNetKrw >= 0 ? c.peach : c.rose;
+      pCtx.font = '15px "Jua", "Malgun Gothic"';
+      pCtx.fillText(`순수익: ${formatKrw(diffNetKrw, true)}`, 16, 110);
 
-      pCtx.fillStyle = '#0284c7';
-      pCtx.font = 'bold 13px Malgun Gothic';
-      pCtx.fillText(hourlyNet !== null ? `예상 시급: ${formatKrw(hourlyNet, true)}/h` : `경과: ${formatElapsed(elapsedMs)}`, 16, 132);
+      pCtx.fillStyle = c.sky;
+      pCtx.font = '14px "Jua", "Malgun Gothic"';
+      pCtx.fillText(hourlyNet !== null ? `예상 시급: ${formatKrw(hourlyNet, true)}/h` : `경과: ${formatElapsed(elapsedMs)}`, 16, 136);
     }
 
     els.pipBtn.addEventListener('click', async () => {
@@ -1692,29 +1874,14 @@
           return;
         }
         try {
-          const pipWin = await window.documentPictureInPicture.requestWindow({ width: 320, height: 170 });
+          const pipWin = await window.documentPictureInPicture.requestWindow({ width: 325, height: 175 });
           state.pipWindow = pipWin;
           pipWin.document.head.innerHTML = `
-            <title>아데나 환산 위젯</title>
-            <style>
-              * { box-sizing: border-box; font-family: 'Malgun Gothic', sans-serif; margin: 0; padding: 0; }
-              body {
-                background: linear-gradient(135deg, #fff5f8, #f3eeff, #e7f9f1);
-                color: #3b3650; padding: 15px 17px;
-                display: flex; flex-direction: column; justify-content: space-between;
-                height: 100vh; user-select: none;
-              }
-              .top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #847d9e; }
-              .net { font-size: 28px; font-weight: 900; color: #0d9468; font-variant-numeric: tabular-nums; margin: 4px 0; }
-              .row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
-              .hourly { color: #0284c7; }
-              button {
-                background: #ffffff; color: #6d4cd9; border: 1px solid #dfd4f2;
-                border-radius: 10px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
-              }
-              button:hover { background: #f3eeff; }
-            </style>
+            <title>🌿 아데나 환산 위젯</title>
+            <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+            <style id="pipThemeStyle"></style>
           `;
+          applyPipTheme(pipWin);
           pipWin.document.body.innerHTML = `
             <div class="top">
               <span id="pAdena">측정 대기 중...</span>
